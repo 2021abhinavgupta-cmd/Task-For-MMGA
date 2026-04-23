@@ -1,0 +1,318 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* ── Phone Frame ── */
+.playerContainer {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 9 / 16;
+  background: #0a0a0a;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.08),
+    0 24px 48px rgba(0,0,0,0.18);
+  flex-shrink: 0;
+}
+
+/* Gradient bg while image loads */
+.imagePlaceholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
+  z-index: 1;
+}
+
+.sceneImage {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 2;
+  transition: opacity 0.5s ease;
+}
+
+.sceneVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.35) 0%,
+    transparent 30%,
+    transparent 55%,
+    rgba(0,0,0,0.9) 100%
+  );
+  z-index: 3;
+}
+
+/* Scene badge — top left */
+.sceneInfo {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 5;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.9);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Mood badge — top right */
+.moodBadge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 5;
+  background: rgba(91,33,182,0.75);
+  color: rgba(255,255,255,0.95);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+/* Center text overlay */
+.textOverlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+  padding: 0 1rem;
+  line-height: 1.2;
+  animation: popIn 0.25s ease;
+  font-family: var(--font-heading);
+}
+
+@keyframes popIn {
+  from { transform: translate(-50%, -50%) scale(0.88); opacity: 0; }
+  to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Captions */
+.captions {
+  position: absolute;
+  bottom: 3.5rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 5;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Controls row */
+.controls {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.playButton {
+  background: white;
+  color: #0a0a0a;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: transform 0.15s;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.playButton:hover { transform: scale(1.1); }
+
+.progressBar {
+  flex-grow: 1;
+  height: 2px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: white;
+  transition: width 0.1s linear;
+}
+
+.timeLabel {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.6rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ── Scene Strip ── */
+.sceneStrip {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.25rem 0;
+  max-width: 100%;
+  scrollbar-width: none;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.sceneStrip::-webkit-scrollbar { display: none; }
+
+.sceneThumbnail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.thumbImage, .thumbPlaceholder {
+  width: 40px;
+  height: 56px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 2px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.activeThumbnail .thumbImage,
+.activeThumbnail .thumbPlaceholder {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.thumbLabel {
+  color: var(--text-3);
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+.activeThumbnail .thumbLabel { color: var(--accent); }
+
+.thumbVideo {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 6px;
+  background: #1a2236;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  border: 2px solid transparent;
+}
+
+/* ---- Export Section ---- */
+.exportSection {
+  margin-top: 0.75rem;
+  width: 100%;
+}
+
+.exportBtn {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  background: var(--text-1);
+  color: var(--bg);
+  border: none;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+  letter-spacing: 0.01em;
+}
+
+.exportBtn:hover { opacity: 0.85; }
+
+.exportProgress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.exportProgressLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.exportProgressTrack {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.exportProgressFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.exportNote {
+  font-size: 0.68rem;
+  color: var(--text-3);
+  margin: 0;
+  line-height: 1.5;
+}

@@ -1,0 +1,64 @@
+/* ── Design Tokens ── */
+:root {
+  --bg:           #FAFAFA;
+  --surface:      #FFFFFF;
+  --surface-2:    #F5F5F3;
+  --border:       #E8E8E4;
+  --border-focus: #A3A3FF;
+
+  --text-1:       #0A0A0A;
+  --text-2:       #525252;
+  --text-3:       #A3A3A3;
+
+  --accent:       #5B21B6;
+  --accent-mid:   #7C3AED;
+  --accent-light: #F0EBFF;
+  --accent-glow:  rgba(91, 33, 182, 0.1);
+
+  --success:      #059669;
+  --error:        #DC2626;
+
+  --radius-xs:    6px;
+  --radius-sm:    10px;
+  --radius:       14px;
+  --radius-lg:    20px;
+  --radius-xl:    28px;
+
+  --shadow-xs:    0 1px 3px rgba(0,0,0,0.05);
+  --shadow-sm:    0 2px 8px rgba(0,0,0,0.06);
+  --shadow:       0 4px 16px rgba(0,0,0,0.07);
+  --shadow-md:    0 8px 30px rgba(0,0,0,0.08);
+
+  --font-body:    var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-serif), Georgia, serif;
+
+  --transition:   all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
